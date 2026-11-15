@@ -12,3 +12,10 @@ Ranking reflects the first evidence pass. Deployment testimony, inspectable arti
 | 6 | LiaScript and programmatic media | Good candidates for showing how source material becomes interactive instruction. | Use an original synthetic lesson. The inspected LiaScript README contains employer-branded workshop material. Verify ownership and clearance before linking existing assets. |
 
 The interview prep tool has a substantive README and a local demo. Use it as supporting front-end evidence. The Slidev README is starter documentation and currently gives little evidence of Phil’s own design decisions.
+
+### Candidates awaiting evidence
+
+- `lia_fork` — Identify the upstream starting point, the changes Phil made, and a learning use case those changes supported.
+- `kahoot_clone` — Establish the intended use, what Phil implemented, and the furthest the project reached with actual users.
+
+Phil nominated both projects. Hold their ranking until contribution, evidence of use, and suitability for public discussion are established.

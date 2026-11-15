@@ -63,3 +63,7 @@ The read-only API returned 21 repository metadata records visible without authen
 ## Evidence triage
 
 README checks covered the Foster automation, interview tool, LiaScript test and Slidev. The modern_lrs README request returned 404. For candidate-specific findings see project-ranking.md. Other repositories have metadata-level coverage only.
+
+### Gitea candidates nominated by Phil
+
+The metadata inventory confirms both `lia_fork` and `kahoot_clone`. Track them separately from the public LiaScript test. Both are candidates for evaluation. Personal contribution, project status, use and disclosure clearance need validation.
