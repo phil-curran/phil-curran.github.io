@@ -15,7 +15,7 @@ The interview prep tool has a substantive README and a local demo. Use it as sup
 
 ### Experiment candidates
 
-- **LiaScript authoring fork** — A candidate for Creative Technology & Automation. Phil describes a concrete authoring change: writers can edit individual Markdown lessons and compile them into the main course document. A before-and-after authoring example would make the contribution visible.
-- **Quiz-game prototype** — A candidate for an interactive learning demo. Phil describes an experiment intended as an open-source alternative to Kahoot. A specific interaction that improved for a host or participant would give the case study a focus.
+- **LiaScript authoring fork** — A candidate for Creative Technology & Automation. Phil describes a concrete authoring change: writers can edit individual Markdown lessons and compile them into the main course document. The synthetic Paper Moon Observatory draft demonstrates tabs, a reveal and practice checks across two lesson files.
+- **Quiz-game prototype** — A candidate for an interactive learning demo. Phil describes an experiment intended as an open-source alternative to Kahoot. Focus the walkthrough on a quiz author importing, editing and exporting a reusable JSON question bank.
 
 See [the evidence inventory](evidence-inventory.md) for attribution, demo scope and open questions.
