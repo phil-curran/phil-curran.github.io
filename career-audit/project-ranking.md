@@ -13,9 +13,9 @@ Ranking reflects the first evidence pass. Deployment testimony, inspectable arti
 
 The interview prep tool has a substantive README and a local demo. Use it as supporting front-end evidence. The Slidev README is starter documentation and currently gives little evidence of Phil’s own design decisions.
 
-### Candidates awaiting evidence
+### Experiment candidates
 
-- `lia_fork` — Identify the upstream starting point, the changes Phil made, and a learning use case those changes supported.
-- `kahoot_clone` — Establish the intended use, what Phil implemented, and the furthest the project reached with actual users.
+- **LiaScript authoring fork** — A candidate for Creative Technology & Automation. Phil describes a concrete authoring change: writers can edit individual Markdown lessons and compile them into the main course document. A before-and-after authoring example would make the contribution visible.
+- **Quiz-game prototype** — A candidate for an interactive learning demo. Phil describes an experiment intended as an open-source alternative to Kahoot. A specific interaction that improved for a host or participant would give the case study a focus.
 
-Phil nominated both projects. Hold their ranking until contribution, evidence of use, and suitability for public discussion are established.
+See [the evidence inventory](evidence-inventory.md) for attribution, demo scope and open questions.
