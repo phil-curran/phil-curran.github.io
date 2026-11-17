@@ -66,4 +66,13 @@ README checks covered the Foster automation, interview tool, LiaScript test and 
 
 ### Gitea candidates nominated by Phil
 
-The metadata inventory confirms both `lia_fork` and `kahoot_clone`. Track them separately from the public LiaScript test. Both are candidates for evaluation. Personal contribution, project status, use and disclosure clearance need validation.
+The initial metadata inventory confirmed `lia_fork` and `kahoot_clone`. Track them separately from the public LiaScript test. Both are candidates for evaluation. Personal contribution, project status, use and disclosure clearance need validation.
+
+### Targeted review on November 16, 2026
+
+| Repository | Main revision | Work recorded |
+|---|---|---|
+| lia_fork | `b42555d574` | Updated existing entry. Revised lesson editor, conversion script and converted course. Earlier local preview used `0d9a698`. |
+| reviewer | `560560772a` | New entry. Local course-package review, in-context annotations, comment index and xAPI statement browsing. |
+
+See [evidence inventory](evidence-inventory.md) for verification limits and synthetic-demo scope.

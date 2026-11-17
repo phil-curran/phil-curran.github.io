@@ -2,13 +2,19 @@
 
 ## LiaScript authoring fork
 
-**Source:** Phil’s firsthand account and read-only Gitea metadata for `lia_fork` (primary language TypeScript).
+**Evidence reviewed November 16, 2026.** Phil described a need to author lessons independently. The earlier local Paper Moon Observatory preview ran at revision `0d9a698`: the player loaded its first synthetic lesson with tabs and an accordion, and listed both lessons. The observed workflow uses a course manifest and separate MDX lesson files. A single merged Markdown output remains unverified.
 
-**Authoring problem and contribution:** Phil wanted authors to maintain lessons independently. He reports that the fork accepts separate Markdown lesson files and compiles them into the main Markdown course file. This is an implemented capability according to Phil. No adoption or time-saving claim has been established.
+**Latest work.** The next main revision, `b42555d574`, reworks the lesson editor and adds a course conversion script and converted course. The change touches rich-text editing, block selection, media fields, reordering, live preview, and editor API tests. React, TypeScript and Tailwind are present in the fork. These findings are from revision inspection; the new editor and converter have not been exercised in this review.
 
-**Design goals:** Modernize the front end, explore Tailwind CSS and a React-like framework, and expand the types of learning objects using ideas from his earlier `open-learning-platform` and `h5p_rewrite` work. The specific framework, styling implementation and shipped learning objects need validation.
+**Portfolio treatment.** Use [Paper Moon Observatory](../career-output/lia-demo/course.json) to show an author revising one lesson and checking its learner-facing result. Use original synthetic assets for the demonstration. Adoption and measured impact remain open.
 
-**Portfolio evidence to collect:** Phil selected a purpose-built synthetic feature course. The inspected repository example organizes separate MDX lessons through a course.json manifest. [Paper Moon Observatory](../career-output/lia-demo/course.json) uses that layout and original content. The manifest paths were checked. Rendering and the reported single-Markdown compilation step still need runtime verification.
+## Course review tool
+
+**Evidence reviewed November 16, 2026.** New Gitea candidate `reviewer`, main revision `560560772a`. The README, commit history, app layout and smoke-script listing support recording a local Next.js course-review prototype. Its documented workflow lets an administrator upload a course package, open a version for review and enroll reviewers. Reviewers can annotate the running course. The app provides a comment index and a view of collected xAPI statements.
+
+**Status and scope.** The documented implementation stores data locally as JSON. Snowflake storage and deployment are future work. The repository includes a smoke script; its result, production use, adoption and Phil’s precise contribution remain unverified.
+
+**Portfolio treatment.** Candidate for Learning Systems & AI on the strength of learning interoperability and review tooling. Pair it with the authoring fork if an original synthetic export can be opened in the review tool. Demonstrate one review comment and one learner event, without displaying internal course packages or reviewer identities. That cross-project workflow still needs a runtime check.
 
 ## Quiz-game prototype
 
