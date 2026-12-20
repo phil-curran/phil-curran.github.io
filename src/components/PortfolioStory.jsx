@@ -3,7 +3,7 @@ import snowflakeMark from "../assets/logos/snowflake-mark.svg";
 import redfinMark from "../assets/logos/redfin.svg";
 import washingtonMark from "../assets/logos/washington.png";
 import wisconsinMark from "../assets/logos/wisconsin.svg";
-import herzingMark from "../../icons/herzing.png";
+import herzingMark from "../assets/icons/herzing.png";
 
 const courses = [
   {
