@@ -21,10 +21,13 @@ export const projects = [
   { slug: "inkscape", title: "An Introduction to Inkscape", field: "Redfin Demo Project", image: "/redfin/story_content/thumbnail.jpg", component: RedfinProject },
 ];
 
+const selectedWork = projects.filter((project) => project.slug !== "caregiver-training");
+
 export default function Projects() {
+  const projectCount = `${selectedWork.length} ${selectedWork.length === 1 ? "Project" : "Projects"}`;
   return <section id="projects" className="works wrap">
-    <div className="section-heading"><h2>Selected Work</h2><span>6 Projects</span></div>
-    <div className="work-grid">{projects.map(project =>
+    <div className="section-heading"><h2>Selected Work</h2><span>{projectCount}</span></div>
+    <div className="work-grid">{selectedWork.map(project =>
       <a className={"ui fluid card work " + project.slug} key={project.slug} href={"#work/" + project.slug}>
         <div className="cover"><img src={project.image} alt="" loading="lazy" /></div>
         <div className="content work-info"><span>{project.field}</span><h3>{project.title}</h3><b aria-hidden="true">↗</b></div>

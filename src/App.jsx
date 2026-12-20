@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { RiArrowRightUpLine, RiMapPin2Line } from "react-icons/ri";
 import { FiHome, FiBriefcase, FiBookOpen, FiGrid, FiTool, FiMail, FiGithub, FiLinkedin } from "react-icons/fi";
-import { About, Courses, Experience } from "./components/PortfolioStory";
+import { About, AboutSummary, Courses, Experience, Practice } from "./components/PortfolioStory";
 import { FaRegFilePdf } from "react-icons/fa";
 import portrait from "./assets/img/phil-color.png";
 import Projects, { projects } from "./components/Projects/Projects";
@@ -100,26 +99,30 @@ export default function App() {
       <a className="ui basic inverted button back" href="#projects">← All Work</a><project.component />
     </article> : <>
       <section id="home" className="hero wrap">
-        <aside className="profile-panel" aria-label="About Phil Curran">
-          <a className="brand" href="#home">Phil Curran, M.S.</a>
-          <img className="profile-photo" src={portrait} alt="Phil Curran" />
-          <div className="profile-details"><p>Learning designer.<br />Software builder.</p>
-          <span><RiMapPin2Line aria-hidden="true" /> Seattle, Washington</span></div>
-          <div className="profile-social">
-            {[
-              ["https://www.linkedin.com/in/philcurran/", "Connect on LinkedIn", FiLinkedin],
-              ["https://github.com/phil-curran", "GitHub Projects", FiGithub],
-              [resume, "Resume", FaRegFilePdf],
-              ["mailto:pecurran@outlook.com", "Let's Talk!", FiMail],
-            ].map(([href, label, Icon]) => <a key={label} href={href} aria-label={label}>
-              <Icon aria-hidden="true" /><span className="profile-tooltip">{label}</span>
-            </a>)}
+        <div className="intro">
+          <div className="hero-heading">
+            <div className="hero-heading-copy">
+              <span className="section-label"><FiHome aria-hidden="true" /> Welcome</span>
+              <h1>Hi, I’m Phil Curran<span>.</span></h1>
+              <p className="intro-lead">I design learning experiences and build the systems behind them.</p>
+              <AboutSummary />
+            </div>
+            <div className="hero-aside">
+              <img className="hero-portrait" src={portrait} alt="Phil Curran" />
+              <div className="hero-social">
+                {[
+                  ["mailto:pecurran@outlook.com", "Let's Talk!", FiMail],
+                  [resume, "Resume", FaRegFilePdf],
+                  ["https://github.com/phil-curran", "GitHub Projects", FiGithub],
+                  ["https://www.linkedin.com/in/philcurran/", "Connect on LinkedIn", FiLinkedin],
+                ].map(([href, label, Icon]) => <a key={label} href={href} aria-label={label}>
+                  <Icon aria-hidden="true" /><span className="hero-tooltip" aria-hidden="true">{label}</span>
+                </a>)}
+              </div>
+            </div>
           </div>
-        </aside>
-        <div className="intro"><span className="section-label"><FiHome aria-hidden="true" /> Welcome</span>
-          <h1>Hi, I’m Phil Curran<span>.</span></h1>
-          <p className="intro-lead">I design learning experiences and build the systems behind them.</p>
-          <About/>
+          <About />
+          <Practice />
         </div>
       </section>
       <Experience/><Courses/><Projects/><Skills/>
@@ -128,10 +131,15 @@ export default function App() {
     <footer id="contact">
       <div className="wrap foot">
         <h2>Let&apos;s Talk!</h2>
-        <div className="social">
-          <a className="mail" href="mailto:pecurran@outlook.com">pecurran@outlook.com <RiArrowRightUpLine aria-hidden="true" /></a>
-          <a href="https://www.linkedin.com/in/philcurran/">LinkedIn <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/phil-curran">GitHub <span aria-hidden="true">↗</span></a>
+        <div className="hero-social">
+          {[
+            ["mailto:pecurran@outlook.com", "Let's Talk!", FiMail],
+            [resume, "Resume", FaRegFilePdf],
+            ["https://github.com/phil-curran", "GitHub Projects", FiGithub],
+            ["https://www.linkedin.com/in/philcurran/", "Connect on LinkedIn", FiLinkedin],
+          ].map(([href, label, Icon]) => <a key={label} href={href} aria-label={label}>
+            <Icon aria-hidden="true" /><span className="hero-tooltip" aria-hidden="true">{label}</span>
+          </a>)}
         </div>
       </div>
     </footer>

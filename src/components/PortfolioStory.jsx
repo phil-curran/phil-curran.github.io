@@ -29,16 +29,22 @@ const courses = [
   },
 ];
 
+export function AboutSummary() {
+  return <p className="about-summary">Technical curriculum, learning platforms, and AI-enabled education. Built on 10+ years in online learning.</p>;
+}
+
 export function About() {
   return <div className="about-intro">
-    <p>Technical curriculum, learning platforms, and AI-enabled education. Built on 10+ years in online learning.</p>
     <p>I started in instructional design. The more learning experiences I built, the more interested I became in the tools and systems underneath them.</p>
     <p>That curiosity led me into software engineering, content automation, and learning platforms. Today, my work at Snowflake brings those interests together through technical curriculum, learning operations, and AI-enabled tools.</p>
-    <div className="practice-list">
-      <article><FiCode aria-hidden="true" /><div><h3>Learning Systems &amp; AI</h3><p>Tools, integrations, and data that support the learning experience.</p></div></article>
-      <article><FiBookOpen aria-hidden="true" /><div><h3>Learning Experience Design</h3><p>Courses, demonstrations, and practice that make technical ideas usable.</p></div></article>
-      <article><FiLayers aria-hidden="true" /><div><h3>Creative Technology &amp; Automation</h3><p>Experiments in interactive content, authoring, and reusable workflows.</p></div></article>
-    </div>
+  </div>;
+}
+
+export function Practice() {
+  return <div className="practice-list">
+    <article><FiCode aria-hidden="true" /><div><h3>Learning Systems &amp; AI</h3><p>Tools, integrations, and data that support the learning experience.</p></div></article>
+    <article><FiBookOpen aria-hidden="true" /><div><h3>Learning Experience Design</h3><p>Courses, demonstrations, and practice that make technical ideas usable.</p></div></article>
+    <article><FiLayers aria-hidden="true" /><div><h3>Creative Technology &amp; Automation</h3><p>Experiments in interactive content, authoring, and reusable workflows.</p></div></article>
   </div>;
 }
 
