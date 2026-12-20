@@ -1,10 +1,4 @@
-import { Box, Grid, Tabs, TabList, TabPanels, Tab } from "@chakra-ui/react";
-
-/* components */
-import SectionHeader from "../Misc/SectionHeader";
-import AnimatedTabPanel from "../Misc/MotionTabPanel";
-
-/* Project List Components */
+import { Experiments } from "../PortfolioStory";
 import AmzPrepTool from "./project_list/amz-prep-tool/AmzPrepTool";
 import UWMADxCoursera from "./project_list/uw_coursera/UWMADxCoursera";
 import FosterDesign from "./project_list/foster_design/FosterDesign";
@@ -12,69 +6,29 @@ import RedfinProject from "./project_list/redfin_project/RedfinProject";
 import LMSAutomation from "./project_list/lms_automation/LMSAutomation";
 import Wishes from "./project_list/wishes/Wishes";
 
-/* Project Data */
-const projects = [
-  { name: "Amazon AWS Interview Prep Tool", component: AmzPrepTool },
-  { name: "Hybrid MBA Course Design", component: FosterDesign },
-  { name: "LMS Content Generation", component: LMSAutomation },
-  { name: "UW Madison x Coursera", component: UWMADxCoursera },
-  { name: "UWMAD x WI DPH: Caregiver Training", component: Wishes },
-  { name: "Redfin Demo Storyline Project", component: RedfinProject },
+import mba from "./project_list/foster_design/img/neg_home.png";
+import aws from "./project_list/amz-prep-tool/img/ss1.png";
+import lms from "./project_list/lms_automation/img/lesson_plan.png";
+import energy from "./project_list/uw_coursera/img/energy.jpeg";
+import wishes from "./project_list/wishes/img/wishes.png";
+
+export const projects = [
+  { slug: "hybrid-mba", title: "Hybrid MBA Course Design", field: "Foster School of Business", image: mba, component: FosterDesign },
+  { slug: "interview-prep", title: "AWS Interview Prep Tool", field: "Front-End Development", image: aws, component: AmzPrepTool },
+  { slug: "lms-automation", title: "LMS Content Generation", field: "Course Automation", image: lms, component: LMSAutomation },
+  { slug: "coursera", title: "Open Courses on Coursera", field: "University of Wisconsin–Madison", image: energy, component: UWMADxCoursera },
+  { slug: "caregiver-training", title: "WISHes Caregiver Training", field: "Interactive Learning", image: wishes, component: Wishes },
+  { slug: "inkscape", title: "An Introduction to Inkscape", field: "Redfin Demo Project", image: "/redfin/story_content/thumbnail.jpg", component: RedfinProject },
 ];
 
-/* Simplified Projects Component */
-const Projects = () => {
-  return (
-    <Box id="projects" height="100vh">
-      {/* Container for the Projects Section */}
-      <Grid templateRows="80px 1fr" height="100%">
-        {/* Header */}
-        <SectionHeader title="Projects" bgColor="#2980b9" />
-
-        {/* Content Section */}
-        <Tabs variant="enclosed">
-          <Grid templateColumns="1fr 3fr" height="100%">
-            {/* Projects List as Tabs */}
-            <TabList
-              bg="black"
-              flexDirection="column"
-              p="20px"
-              overflowY="auto"
-              display="flex"
-              justifyContent="center"
-              alignItems="flex-end"
-              width="100%"
-              borderBottom="none"
-            >
-              <Box display="flex" flexDirection="column" gap="10px">
-                {projects.map((project, index) => (
-                  <Tab
-                    key={index}
-                    color="white"
-                    _selected={{ bg: "gray" }}
-                    justifyContent="flex-end"
-                    display="flex"
-                    alignItems="center"
-                    borderRadius={4}
-                    p="10px"
-                  >
-                    {project.name}
-                  </Tab>
-                ))}
-              </Box>
-            </TabList>
-
-            {/* Project Details as Tab Panels */}
-            <TabPanels bg="gray" p="20px" overflowY="auto" color="white">
-              {projects.map((project, index) => (
-                <AnimatedTabPanel key={index} component={project.component} />
-              ))}
-            </TabPanels>
-          </Grid>
-        </Tabs>
-      </Grid>
-    </Box>
-  );
-};
-
-export default Projects;
+export default function Projects() {
+  return <section id="projects" className="works wrap">
+    <div className="section-heading"><h2>Selected Work</h2><span>6 Projects</span></div>
+    <div className="work-grid">{projects.map(project =>
+      <a className={"ui fluid card work " + project.slug} key={project.slug} href={"#work/" + project.slug}>
+        <div className="cover"><img src={project.image} alt="" loading="lazy" /></div>
+        <div className="content work-info"><span>{project.field}</span><h3>{project.title}</h3><b aria-hidden="true">↗</b></div>
+      </a>)}</div>
+    <Experiments/>
+  </section>;
+}
