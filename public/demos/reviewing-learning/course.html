@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthetic Course · Reviewing Learning Demo</title>
+  <style>
+    :root { --bg: #f6f9fb; --card: #ffffff; --ink: #1e293b; --muted: #52606d; --edge: #d9e2ec; --accent: #0f766e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .course-shell { max-width: 780px; margin: 0 auto; padding: 28px 24px 96px; }
+    .slide-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .slide-nav button {
+      font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 8px; cursor: pointer;
+      border: 1px solid var(--edge); background: var(--card); color: var(--ink);
+    }
+    .slide-nav button.active { background: #0f766e; color: #fff; border-color: #0f766e; font-weight: 500; }
+    main.slide { background: var(--card); border: 1px solid var(--edge); border-radius: 12px; padding: 28px; box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
+    main.slide h1 { margin-top: 0; font-size: 26px; letter-spacing: -0.02em; }
+    .callout { background: #ecfeff; border-left: 4px solid #0891b2; padding: 14px 16px; border-radius: 6px; margin: 18px 0; }
+    .quiz { border: 1px solid var(--edge); border-radius: 10px; padding: 18px; margin-top: 20px; background: #fbfdff; }
+    .quiz label { display: block; padding: 8px 10px; margin: 6px 0; border-radius: 6px; border: 1px solid var(--edge); cursor: pointer; background: #fff; }
+    .quiz button { margin-top: 10px; padding: 8px 14px; border-radius: 7px; border: 0; background: #0f766e; color: #fff; font: inherit; cursor: pointer; }
+    .feedback { margin-top: 10px; font-size: 14px; font-weight: 500; }
+  </style>
+  <script>
+    // Configure the real patched annotate.js 1.5.3 (P1 hash slide keys, P6 scoped storage).
+    (function () {
+      const params = new URLSearchParams(location.search);
+      const activeUser = params.get("user") || "REVIEWER_A";
+      window.AnnotateConfig = {
+        reviewId: "demo-review-v1",
+        project: "synthetic-review-demo",
+        spa: true,
+        pageFromHash: true,
+        storageScope: activeUser,
+        theme: "light",
+        accent: "#0f766e",
+        position: "bottom-right",
+        startOpen: false,
+        note: "Sandbox review: highlight text or drop a pin to anchor feedback to this slide (#1, #2, #3)."
+      };
+    })();
+  </script>
+  <script src="./annotate.js" defer></script>
+</head>
+<body>
+  <div class="course-shell">
+    <nav class="slide-nav" aria-label="Course slides">
+      <button type="button" data-slide="1">Slide 1 · Overview</button>
+      <button type="button" data-slide="2">Slide 2 · Architecture</button>
+      <button type="button" data-slide="3">Slide 3 · Knowledge Check</button>
+    </nav>
+
+    <main id="lia-slide-1" class="slide" data-slide-panel="1">
+      <h1>1. Designing Reviewable Courses</h1>
+      <p>Instructional review works best when feedback stays anchored directly to the screen the learner sees instead of living in detached slide decks or spreadsheets.</p>
+      <div class="callout">
+        <strong>Try annotating this slide:</strong> Open the <em>Annotate</em> widget in the bottom-right corner, highlight a sentence, or drop a pin on this callout box. Because patch <code>P1</code> keys annotations by hash route (<code>#1</code>, <code>#2</code>, <code>#3</code>), each slide keeps its own anchored threads.
+      </div>
+      <p>As you navigate between slides or answer the check on Slide 3, this synthetic course emits real xAPI 1.0.3 statements to the parent review harness so reviewers and admins can verify tracking alongside content edits.</p>
+    </main>
+
+    <main id="lia-slide-2" class="slide" data-slide-panel="2" hidden>
+      <h1>2. How Patched annotate.js Handles Course Players</h1>
+      <p>Standard annotation scripts assume multi-page URLs and window-level scrolling. Single-page e-learning packages break those assumptions in three ways:</p>
+      <ul>
+        <li><strong>Hash-routed slides:</strong> Without <code>pageFromHash</code>, every slide shares the same URL pathname and comments collide.</li>
+        <li><strong>Nested scroll containers:</strong> Clicking a comment must scroll the active slide container rather than <code>window</code>.</li>
+        <li><strong>Multi-user local testing:</strong> Scoping storage keys per reviewer prevents offline comment queues from leaking across role switches.</li>
+      </ul>
+      <p>Try adding a comment on this slide, then switch back to Slide 1—only Slide 1's anchored threads appear there.</p>
+    </main>
+
+    <main id="lia-slide-3" class="slide" data-slide-panel="3" hidden>
+      <h1>3. Knowledge Check (Emits xAPI)</h1>
+      <p>Submitting an answer below emits an <code>answered</code> xAPI 1.0.3 statement to the parent review tool, which stamps the active reviewer identity onto the actor.</p>
+      <div class="quiz">
+        <p style="margin-top:0;font-weight:600;">Why does the review tool patch annotate.js to key comments by URL hash?</p>
+        <label><input type="radio" name="q1" value="a" /> To encrypt comment payloads in transit</label>
+        <label><input type="radio" name="q1" value="b" /> So hash-routed slides (#1, #2, #3) do not collapse onto a single annotation page</label>
+        <label><input type="radio" name="q1" value="c" /> To disable browser localStorage caching</label>
+        <button id="check-btn" type="button">Submit Answer</button>
+        <div id="quiz-feedback" class="feedback"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SLIDE_TITLES = {
+      "1": "Slide 1 · Designing Reviewable Courses",
+      "2": "Slide 2 · How Patched annotate.js Handles Course Players",
+      "3": "Slide 3 · Knowledge Check"
+    };
+
+    function emitXapi(verbId, verbName, slideNum, result) {
+      window.parent.postMessage({
+        type: "REVIEW_XAPI_STATEMENT",
+        payload: {
+          verb: { id: verbId, display: { "en-US": verbName } },
+          object: {
+            objectType: "Activity",
+            id: `https://example.com/courses/review-sandbox/slides/${slideNum}`,
+            definition: { name: { "en-US": SLIDE_TITLES[slideNum] || `Slide ${slideNum}` } }
+          },
+          result: result || undefined
+        }
+      }, location.origin);
+    }
+
+    function showSlide(num) {
+      const n = SLIDE_TITLES[num] ? num : "1";
+      if (location.hash !== "#" + n) location.hash = "#" + n;
+      document.querySelectorAll("[data-slide-panel]").forEach((el) => {
+        el.hidden = el.dataset.slidePanel !== n;
+      });
+      document.querySelectorAll("[data-slide]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.slide === n);
+      });
+      emitXapi("http://adlnet.gov/expapi/verbs/experienced", "experienced", n);
+    }
+
+    document.querySelectorAll("[data-slide]").forEach((btn) => {
+      btn.addEventListener("click", () => showSlide(btn.dataset.slide));
+    });
+
+    window.addEventListener("hashchange", () => {
+      const m = (location.hash || "#1").match(/^#(\d+)/);
+      if (m) showSlide(m[1]);
+    });
+
+    document.getElementById("check-btn").addEventListener("click", () => {
+      const picked = document.querySelector('input[name="q1"]:checked');
+      const fb = document.getElementById("quiz-feedback");
+      if (!picked) {
+        fb.textContent = "Choose an option first.";
+        fb.style.color = "#b45309";
+        return;
+      }
+      const correct = picked.value === "b";
+      fb.textContent = correct
+        ? "Correct — hash-routed slides need per-slide annotation keys. An xAPI 'answered' statement was sent to the Statement Inspector."
+        : "Not quite — try option 2. An xAPI 'answered' statement (success: false) was still captured in the Statement Inspector.";
+      fb.style.color = correct ? "#0f766e" : "#b91c1c";
+      emitXapi("http://adlnet.gov/expapi/verbs/answered", "answered", "3", {
+        success: correct,
+        completion: true,
+        response: picked.value,
+        score: { scaled: correct ? 1 : 0 }
+      });
+    });
+
+    // Notify parent when annotate.js updates localStorage comments
+    setInterval(() => {
+      const collected = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("annotate:")) {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(k) || "null");
+            if (Array.isArray(parsed)) {
+              for (const item of parsed) {
+                if (item && item.id) collected.push({ key: k, ...item });
+              }
+            } else if (parsed && Array.isArray(parsed.comments)) {
+              for (const item of parsed.comments) {
+                if (item && item.id) collected.push({ key: k, ...item });
+              }
+            }
+          } catch {
+            // ignore non-JSON keys
+          }
+        }
+      }
+      window.parent.postMessage({ type: "REVIEW_COMMENTS_SYNC", comments: collected }, location.origin);
+    }, 1000);
+
+    const initMatch = (location.hash || "#1").match(/^#(\d+)/);
+    showSlide(initMatch ? initMatch[1] : "1");
+  </script>
+</body>
+</html>

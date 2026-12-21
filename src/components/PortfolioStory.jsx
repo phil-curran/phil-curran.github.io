@@ -67,19 +67,51 @@ export function Experiments() {
   return <div className="project-experiments">
     <p className="section-label"><FiCode aria-hidden="true" /> Experiments</p>
     <h2>Tools I’m Exploring</h2>
-    <p className="section-lead">Independent prototypes. None of these repositories are public yet.</p>
+    <p className="section-lead">Independent learning-technology prototypes exploring MDX authoring, xAPI telemetry, interactive question components, and in-context course review—each with a live browser demo and open-source repository.</p>
     <div className="experiment-list">
-      <details><summary><span><small>Authoring Prototype · Approved to Publish</small>MDX Course Engine</span></summary>
-        <div><p>A React course player for authors who write lessons as MDX plus a course manifest. It renders interactive blocks, gates later lessons on progress, and packages the same source for the web, SCORM 1.2, or xAPI.</p><p>This is not a LiaScript fork. LiaScript-style shorthand is only an authoring influence. The sample is a synthetic catalog called “The learning collection.” A license file is the remaining step before publication.</p><ul className="tech-tags"><li>React</li><li>TypeScript</li><li>MDX</li><li>SCORM</li><li>xAPI</li></ul></div>
+      <details open><summary><span><small>Authoring Engine · Live Demo &amp; Open Source</small>MDX Course Engine</span></summary>
+        <div>
+          <p>A React course player, visual lesson editor, and packager for authors who write lessons as MDX plus a validated <code>course.json</code> manifest. It compiles Markdown shorthand into interactive blocks, gates progression in a client store, and packages the same source for the web, SCORM 1.2, or xAPI.</p>
+          <p>Explore the live static build running the synthetic 99-lesson showcase catalog (“The learning collection”) directly in your browser. LiaScript-style shorthand is an authoring influence only; this is a standalone React/TypeScript engine.</p>
+          <div className="experiment-links">
+            <a className="exp-link primary" href="/demos/mdx-course-engine/index.html" target="_blank" rel="noreferrer">Launch Live Demo <FiArrowUpRight aria-hidden="true" /></a>
+            <a className="exp-link" href="https://github.com/phil-curran/mdx-course-engine" target="_blank" rel="noreferrer">View Repository <FiArrowUpRight aria-hidden="true" /></a>
+          </div>
+          <ul className="tech-tags"><li>React</li><li>TypeScript</li><li>MDX</li><li>SCORM 1.2</li><li>xAPI</li><li>MIT</li></ul>
+        </div>
       </details>
-      <details><summary><span><small>Learning Infrastructure · Unpublished</small>Local xAPI Learning Record Store</span></summary>
-        <div><p>A Fastify and MongoDB store for xAPI statements, with API-key or Basic auth, voiding, cursor pagination, and a small admin UI. It is the local record store the course prototypes can post to.</p><p>Unit tests and a CI workflow exist. This is not an xAPI conformance certificate, and there is no recorded production launch. The license is ISC. Whether this repository is independent of employment is still open.</p><ul className="tech-tags"><li>xAPI</li><li>Fastify</li><li>MongoDB</li><li>TypeScript</li></ul></div>
+      <details><summary><span><small>Learning Infrastructure · Live Sandbox &amp; Open Source</small>Local xAPI Learning Record Store</span></summary>
+        <div>
+          <p>A Fastify, Prisma, and MongoDB store for xAPI 1.0.3 statements featuring Zod validation, API-key or Basic auth, statement voiding, deterministic cursor pagination, typed client SDKs, and a React Admin UI.</p>
+          <p>The live browser sandbox lets you compose, validate, filter, paginate, and void xAPI statements directly in <code>localStorage</code>. The full Fastify + MongoDB replica-set stack, unit tests, and CI workflow live in the repository. (Not an official ADL conformance certification.)</p>
+          <div className="experiment-links">
+            <a className="exp-link primary" href="/demos/local-xapi-lrs/index.html" target="_blank" rel="noreferrer">Open Browser Sandbox <FiArrowUpRight aria-hidden="true" /></a>
+            <a className="exp-link" href="https://github.com/phil-curran/modern_lrs" target="_blank" rel="noreferrer">View Repository <FiArrowUpRight aria-hidden="true" /></a>
+          </div>
+          <ul className="tech-tags"><li>xAPI 1.0.3</li><li>Fastify</li><li>MongoDB</li><li>TypeScript</li><li>ISC</li></ul>
+        </div>
       </details>
-      <details><summary><span><small>Interactive Content · Unpublished</small>Four H5P-Style Questions</span></summary>
-        <div><p>React components for Mark the Words, Multiple Choice, True/False, and Drag the Words. They score an attempt and hand xAPI statements to the host. A Vite playground runs them with synthetic questions.</p><p>The parameters follow named H5P content types. The project does not load H5P packages or claim H5P compatibility.</p><ul className="tech-tags"><li>React</li><li>TypeScript</li><li>xAPI</li></ul></div>
+      <details><summary><span><small>Course Review Tool · Live Sandbox &amp; Open Source</small>Reviewing Learning in Context</span></summary>
+        <div>
+          <p>A Next.js review workbench for uploading versioned xAPI course packages, commenting directly on running slides via a patched build of <code>annotate.js</code>, and inspecting captured xAPI statements alongside reviewer feedback.</p>
+          <p>The live browser sandbox runs a multi-slide synthetic course with the real patched <code>annotate.js</code> overlay (hash-routed slide anchoring + per-role storage scoping), an active role switcher, and a live xAPI statement inspector.</p>
+          <div className="experiment-links">
+            <a className="exp-link primary" href="/demos/reviewing-learning/index.html" target="_blank" rel="noreferrer">Open Browser Sandbox <FiArrowUpRight aria-hidden="true" /></a>
+            <a className="exp-link" href="https://github.com/phil-curran/course-review-tool" target="_blank" rel="noreferrer">View Repository <FiArrowUpRight aria-hidden="true" /></a>
+          </div>
+          <ul className="tech-tags"><li>Next.js</li><li>xAPI</li><li>annotate.js</li><li>Annotations</li><li>MIT</li></ul>
+        </div>
       </details>
-      <details><summary><span><small>Course Review Prototype · Unpublished</small>Reviewing Learning in Context</span></summary>
-        <div><p>A local Next.js tool for commenting on a running xAPI course, organizing feedback by version, and viewing collected statements. Comments use a patched copy of annotate.js.</p><p>The deployment described in the spec is not built. This prototype is not in the current submission.</p><ul className="tech-tags"><li>Next.js</li><li>xAPI</li><li>Annotations</li></ul></div>
+      <details><summary><span><small>Interactive Content Library · Live Playground &amp; Open Source</small>H5P React Library (H5P Rewrite)</span></summary>
+        <div>
+          <p>An in-progress clean-room React and TypeScript conversion of the entire H5P interactive content library—and extended modern authoring capabilities—designed to run natively inside custom course players without the legacy PHP/jQuery H5P runtime.</p>
+          <p>Built as modular workspace packages over a shared runtime with DOMPurify sanitization and host-bound xAPI statement emission. The live Vite playground showcases the initial four implemented packages (Mark the Words, Multiple Choice, True/False, and Drag the Words) with sample questions and a live xAPI event log as the broader library is built out.</p>
+          <div className="experiment-links">
+            <a className="exp-link primary" href="/demos/h5p-rewrite/index.html" target="_blank" rel="noreferrer">Launch Playground <FiArrowUpRight aria-hidden="true" /></a>
+            <a className="exp-link" href="https://github.com/phil-curran/h5p-rewrite" target="_blank" rel="noreferrer">View Repository <FiArrowUpRight aria-hidden="true" /></a>
+          </div>
+          <ul className="tech-tags"><li>React</li><li>TypeScript</li><li>xAPI</li><li>MIT</li></ul>
+        </div>
       </details>
     </div>
   </div>;

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local xAPI LRS · Interactive Browser Sandbox</title>
+  <style>
+    :root {
+      --bg: #0e0e11;
+      --surface: #15171e;
+      --surface-2: #1c1f29;
+      --edge: #282c3a;
+      --text: #eef2f0;
+      --muted: #98a2ad;
+      --teal: #38d9c0;
+      --cyan: #38bdf8;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.55; }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--edge);
+      position: sticky; top: 0; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; }
+    .badge {
+      font-size: 11px; font-family: var(--mono); color: var(--teal);
+      border: 1px solid rgba(56, 217, 192, 0.35); background: rgba(56, 217, 192, 0.08);
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; }
+    .btn {
+      font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 7px; cursor: pointer;
+      border: 1px solid var(--edge); background: var(--surface-2); color: var(--text);
+    }
+    .btn:hover { border-color: var(--teal); }
+    .btn.primary { background: rgba(56, 217, 192, 0.14); border-color: var(--teal); color: var(--teal); font-weight: 500; }
+    .btn.danger { border-color: rgba(248, 113, 113, 0.45); color: var(--red); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .banner {
+      background: linear-gradient(90deg, rgba(56, 217, 192, 0.09), rgba(56, 189, 248, 0.06));
+      border: 1px solid var(--edge); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px;
+      font-size: 13.5px; color: #cfd8d4;
+    }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .metric { background: var(--surface); border: 1px solid var(--edge); border-radius: 10px; padding: 14px 16px; }
+    .metric small { display: block; color: var(--muted); font-size: 12px; }
+    .metric strong { display: block; font-size: 24px; font-family: var(--mono); margin-top: 4px; color: var(--text); }
+    .grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 20px; align-items: start; }
+    .panel { background: var(--surface); border: 1px solid var(--edge); border-radius: 10px; padding: 18px; }
+    .panel h2 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid var(--edge);
+      background: var(--bg); color: var(--text); font-family: inherit; font-size: 13px;
+    }
+    textarea { font-family: var(--mono); font-size: 12px; min-height: 110px; resize: vertical; }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .filters { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 14px; align-items: end; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    tr.stmt-row { cursor: pointer; }
+    tr.stmt-row:hover { background: var(--surface-2); }
+    tr.stmt-row.voided { opacity: 0.55; text-decoration: line-through; }
+    .mono { font-family: var(--mono); font-size: 12px; }
+    .pill {
+      display: inline-block; font-family: var(--mono); font-size: 11px; padding: 2px 7px;
+      border-radius: 999px; border: 1px solid var(--edge); color: var(--cyan);
+    }
+    .pill.voided { color: var(--red); border-color: rgba(248, 113, 113, 0.4); }
+    .pager { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 12px; color: var(--muted); }
+    pre {
+      margin: 12px 0 0; padding: 14px; background: var(--bg); border: 1px solid var(--edge);
+      border-radius: 8px; overflow-x: auto; font-family: var(--mono); font-size: 12px; color: #d8e6e2;
+    }
+    .status-toast {
+      margin-top: 10px; padding: 8px 10px; border-radius: 7px; font-family: var(--mono); font-size: 12px;
+      border: 1px solid var(--edge); background: var(--surface-2); display: none;
+    }
+    .status-toast.ok { display: block; border-color: rgba(56, 217, 192, 0.45); color: var(--teal); }
+    .status-toast.err { display: block; border-color: rgba(248, 113, 113, 0.45); color: var(--red); }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filters { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>Local xAPI LRS</span>
+      <span class="badge">Browser Sandbox · xAPI 1.0.3</span>
+    </div>
+    <nav class="nav-actions">
+      <a href="/">← Back to Portfolio</a>
+      <a href="https://github.com/phil-curran/modern_lrs" target="_blank" rel="noreferrer">GitHub Repo</a>
+      <button id="reset-btn" class="btn" type="button">Reset Sandbox</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="banner">
+      <strong>Interactive Browser Sandbox:</strong> Simulates <code>modern_lrs</code> statement validation, voiding, actor/verb filtering, and cursor pagination directly in <code>localStorage</code>. Run the full Fastify + MongoDB replica-set API and Admin UI locally from <a href="https://github.com/phil-curran/modern_lrs" target="_blank" rel="noreferrer">github.com/phil-curran/modern_lrs</a>.
+    </div>
+
+    <section class="metrics" aria-label="LRS summary">
+      <div class="metric"><small>Total Stored</small><strong id="m-total">0</strong></div>
+      <div class="metric"><small>Active Statements</small><strong id="m-active">0</strong></div>
+      <div class="metric"><small>Voided</small><strong id="m-voided">0</strong></div>
+      <div class="metric"><small>Distinct Learners</small><strong id="m-actors">0</strong></div>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <h2>POST /data/xAPI/statements</h2>
+        <div class="quick-row">
+          <button class="btn" type="button" data-preset="experienced">+ Experienced</button>
+          <button class="btn" type="button" data-preset="answered">+ Answered (Pass)</button>
+          <button class="btn" type="button" data-preset="completed">+ Completed</button>
+        </div>
+        <label for="actor-name">Actor Name</label>
+        <input id="actor-name" value="Jordan Rivera" />
+        <label for="actor-mbox">Actor mbox</label>
+        <input id="actor-mbox" value="mailto:jordan.rivera@example.com" />
+        <label for="verb-select">Verb</label>
+        <select id="verb-select">
+          <option value="http://adlnet.gov/expapi/verbs/experienced|experienced">experienced</option>
+          <option value="http://adlnet.gov/expapi/verbs/answered|answered">answered</option>
+          <option value="http://adlnet.gov/expapi/verbs/completed|completed">completed</option>
+          <option value="http://adlnet.gov/expapi/verbs/passed|passed">passed</option>
+        </select>
+        <label for="activity-id">Object Activity IRI</label>
+        <input id="activity-id" value="https://example.com/courses/component-showcase/lessons/knowledge-checks" />
+        <label for="score-input">Scaled Score (optional, 0.0–1.0)</label>
+        <input id="score-input" placeholder="e.g. 0.92" />
+        <div style="margin-top:14px;display:flex;gap:8px;">
+          <button id="send-btn" class="btn primary" type="button">Send xAPI Statement</button>
+        </div>
+        <div id="toast" class="status-toast" role="status"></div>
+
+        <h2 style="margin-top:22px;">API Request Preview</h2>
+        <pre id="curl-preview"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>GET /data/xAPI/statements (Cursor Paginated)</h2>
+        <div class="filters">
+          <div>
+            <label for="filter-verb">Filter by Verb</label>
+            <select id="filter-verb">
+              <option value="">All verbs</option>
+              <option value="http://adlnet.gov/expapi/verbs/experienced">experienced</option>
+              <option value="http://adlnet.gov/expapi/verbs/answered">answered</option>
+              <option value="http://adlnet.gov/expapi/verbs/completed">completed</option>
+              <option value="http://adlnet.gov/expapi/verbs/passed">passed</option>
+              <option value="http://adlnet.gov/expapi/verbs/voided">voided</option>
+            </select>
+          </div>
+          <div>
+            <label for="filter-agent">Filter by Actor mbox</label>
+            <input id="filter-agent" placeholder="mailto:..." />
+          </div>
+          <div>
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:8px;">
+              <input id="show-voided" type="checkbox" style="width:auto;" /> Show voided
+            </label>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Stored (UTC)</th>
+                <th>Actor</th>
+                <th>Verb</th>
+                <th>Object</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="stmt-body"></tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <span id="pager-info" class="mono"></span>
+          <div style="display:flex;gap:8px;">
+            <button id="first-page" class="btn" type="button">First</button>
+            <button id="next-page" class="btn" type="button">Next cursor →</button>
+          </div>
+        </div>
+
+        <h2 style="margin-top:22px;">Statement JSON Inspector</h2>
+        <pre id="json-inspector">Select a statement row to inspect its canonical xAPI 1.0.3 JSON payload.</pre>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "modern_lrs_sandbox_v1";
+    const VOID_VERB = "http://adlnet.gov/expapi/verbs/voided";
+    const PAGE_SIZE = 5;
+
+    function uuid() {
+      return crypto.randomUUID ? crypto.randomUUID() : "00000000-0000-4000-8000-" + Math.random().toString(16).slice(2, 14).padEnd(12, "0");
+    }
+
+    function seedStatements() {
+      const now = Date.now();
+      return [
+        {
+          id: uuid(),
+          stored: new Date(now - 3600_000).toISOString(),
+          timestamp: new Date(now - 3600_000).toISOString(),
+          version: "1.0.3",
+          actor: { objectType: "Agent", name: "Alex Mercer", mbox: "mailto:alex.mercer@example.com" },
+          verb: { id: "http://adlnet.gov/expapi/verbs/experienced", display: { "en-US": "experienced" } },
+          object: { objectType: "Activity", id: "https://example.com/courses/component-showcase/lessons/welcome", definition: { name: { "en-US": "Welcome to The Learning Collection" } } }
+        },
+        {
+          id: uuid(),
+          stored: new Date(now - 2400_000).toISOString(),
+          timestamp: new Date(now - 2400_000).toISOString(),
+          version: "1.0.3",
+          actor: { objectType: "Agent", name: "Alex Mercer", mbox: "mailto:alex.mercer@example.com" },
+          verb: { id: "http://adlnet.gov/expapi/verbs/answered", display: { "en-US": "answered" } },
+          object: { objectType: "Activity", id: "https://example.com/courses/component-showcase/lessons/knowledge-checks", definition: { name: { "en-US": "Knowledge Check 1" } } },
+          result: { success: true, completion: true, score: { scaled: 1.0 } }
+        },
+        {
+          id: uuid(),
+          stored: new Date(now - 1200_000).toISOString(),
+          timestamp: new Date(now - 1200_000).toISOString(),
+          version: "1.0.3",
+          actor: { objectType: "Agent", name: "Blair Chen", mbox: "mailto:blair.chen@example.com" },
+          verb: { id: "http://adlnet.gov/expapi/verbs/completed", display: { "en-US": "completed" } },
+          object: { objectType: "Activity", id: "https://example.com/courses/component-showcase", definition: { name: { "en-US": "The Learning Collection" } } },
+          result: { completion: true, success: true, score: { scaled: 0.94 } }
+        }
+      ];
+    }
+
+    let statements = [];
+    let cursorOffset = 0;
+    let selectedId = null;
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        statements = raw ? JSON.parse(raw) : seedStatements();
+      } catch {
+        statements = seedStatements();
+      }
+      save();
+    }
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(statements));
+    }
+
+    function voidedIdsSet() {
+      const ids = new Set();
+      for (const s of statements) {
+        if (s.verb?.id === VOID_VERB && s.object?.objectType === "StatementRef" && s.object.id) {
+          ids.add(s.object.id);
+        }
+      }
+      return ids;
+    }
+
+    function showToast(ok, msg) {
+      const el = document.getElementById("toast");
+      el.className = "status-toast " + (ok ? "ok" : "err");
+      el.textContent = msg;
+    }
+
+    function buildDraftStatement() {
+      const [verbId, verbLabel] = document.getElementById("verb-select").value.split("|");
+      const name = document.getElementById("actor-name").value.trim();
+      const mbox = document.getElementById("actor-mbox").value.trim();
+      const activityId = document.getElementById("activity-id").value.trim();
+      const scoreRaw = document.getElementById("score-input").value.trim();
+      const stmt = {
+        id: uuid(),
+        timestamp: new Date().toISOString(),
+        actor: { objectType: "Agent", name: name || "Learner", mbox },
+        verb: { id: verbId, display: { "en-US": verbLabel } },
+        object: { objectType: "Activity", id: activityId },
+      };
+      if (scoreRaw !== "") {
+        const scaled = Number(scoreRaw);
+        if (!Number.isNaN(scaled)) {
+          stmt.result = { score: { scaled }, success: scaled >= 0.7, completion: true };
+        }
+      }
+      return stmt;
+    }
+
+    function updateCurlPreview() {
+      const draft = buildDraftStatement();
+      delete draft.id;
+      delete draft.timestamp;
+      document.getElementById("curl-preview").textContent =
+`curl -X POST http://localhost:8080/data/xAPI/statements \\
+  -H "Content-Type: application/json" \\
+  -H "X-Experience-API-Version: 1.0.3" \\
+  -H "X-API-KEY: $LRS_API_KEY" \\
+  -d '${JSON.stringify(draft, null, 2)}'`;
+    }
+
+    function render() {
+      const voided = voidedIdsSet();
+      const distinctActors = new Set(statements.map(s => s.actor?.mbox || s.actor?.account?.name).filter(Boolean));
+      document.getElementById("m-total").textContent = String(statements.length);
+      document.getElementById("m-active").textContent = String(statements.length - voided.size);
+      document.getElementById("m-voided").textContent = String(voided.size);
+      document.getElementById("m-actors").textContent = String(distinctActors.size);
+
+      const verbFilter = document.getElementById("filter-verb").value;
+      const agentFilter = document.getElementById("filter-agent").value.trim().toLowerCase();
+      const showVoided = document.getElementById("show-voided").checked;
+
+      const sorted = [...statements].sort((a, b) => b.stored.localeCompare(a.stored));
+      const filtered = sorted.filter((s) => {
+        if (!showVoided && voided.has(s.id)) return false;
+        if (verbFilter && s.verb?.id !== verbFilter) return false;
+        if (agentFilter && !(s.actor?.mbox || "").toLowerCase().includes(agentFilter)) return false;
+        return true;
+      });
+
+      if (cursorOffset >= filtered.length) cursorOffset = 0;
+      const page = filtered.slice(cursorOffset, cursorOffset + PAGE_SIZE);
+      const nextCursor = cursorOffset + PAGE_SIZE < filtered.length ? btoa(JSON.stringify({ skip: cursorOffset + PAGE_SIZE })) : null;
+
+      const tbody = document.getElementById("stmt-body");
+      tbody.innerHTML = "";
+      if (page.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="5" style="color:var(--muted);text-align:center;padding:24px;">No statements match the current filter.</td>`;
+        tbody.appendChild(tr);
+      } else {
+        for (const s of page) {
+          const isVoided = voided.has(s.id);
+          const isVoiding = s.verb?.id === VOID_VERB;
+          const tr = document.createElement("tr");
+          tr.className = "stmt-row" + (isVoided ? " voided" : "");
+          const verbName = s.verb?.display?.["en-US"] || s.verb?.id?.split("/").pop() || "verb";
+          const objLabel = s.object?.objectType === "StatementRef"
+            ? `StatementRef(${s.object.id.slice(0, 8)}…)`
+            : (s.object?.id || "").replace(/^https?:\/\/example\.com/, "");
+          tr.innerHTML = `
+            <td class="mono">${s.stored.slice(11, 19)}</td>
+            <td>${s.actor?.name || "—"}<br><span class="mono" style="color:var(--muted)">${s.actor?.mbox || ""}</span></td>
+            <td><span class="pill ${isVoiding ? "voided" : ""}">${verbName}</span></td>
+            <td class="mono">${objLabel}</td>
+            <td>${!isVoided && !isVoiding ? `<button class="btn danger" data-void="${s.id}" type="button">Void</button>` : `<span class="mono" style="color:var(--muted)">${isVoided ? "voided" : "ref"}</span>`}</td>
+          `;
+          tr.addEventListener("click", (evt) => {
+            if (evt.target && evt.target.dataset && evt.target.dataset.void) return;
+            selectedId = s.id;
+            document.getElementById("json-inspector").textContent = JSON.stringify(s, null, 2);
+          });
+          tbody.appendChild(tr);
+        }
+      }
+
+      tbody.querySelectorAll("[data-void]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.void;
+          const voidStmt = {
+            id: uuid(),
+            stored: new Date().toISOString(),
+            timestamp: new Date().toISOString(),
+            version: "1.0.3",
+            actor: { objectType: "Agent", name: "Sandbox Admin", mbox: "mailto:admin@example.com" },
+            verb: { id: VOID_VERB, display: { "en-US": "voided" } },
+            object: { objectType: "StatementRef", id: targetId },
+          };
+          statements.push(voidStmt);
+          save();
+          showToast(true, `200 OK · Voided statement ${targetId.slice(0, 8)}…`);
+          document.getElementById("json-inspector").textContent = JSON.stringify(voidStmt, null, 2);
+          render();
+        });
+      });
+
+      document.getElementById("pager-info").textContent =
+        `Showing ${filtered.length === 0 ? 0 : cursorOffset + 1}–${Math.min(cursorOffset + PAGE_SIZE, filtered.length)} of ${filtered.length} · more=${nextCursor ? nextCursor.slice(0, 14) + "…" : "null"}`;
+      document.getElementById("first-page").disabled = cursorOffset === 0;
+      document.getElementById("next-page").disabled = !nextCursor;
+      updateCurlPreview();
+    }
+
+    document.getElementById("send-btn").addEventListener("click", () => {
+      const draft = buildDraftStatement();
+      if (!draft.actor.mbox.startsWith("mailto:")) {
+        showToast(false, "400 Bad Request · actor.mbox must start with mailto:");
+        return;
+      }
+      if (!/^https?:\/\//.test(draft.object.id)) {
+        showToast(false, "400 Bad Request · object.id must be a valid IRI");
+        return;
+      }
+      if (draft.result?.score?.scaled !== undefined && (draft.result.score.scaled < -1 || draft.result.score.scaled > 1)) {
+        showToast(false, "400 Bad Request · result.score.scaled must be between -1 and 1");
+        return;
+      }
+      draft.stored = new Date().toISOString();
+      draft.version = "1.0.3";
+      statements.push(draft);
+      save();
+      cursorOffset = 0;
+      showToast(true, `200 OK · Stored [${draft.id}]`);
+      document.getElementById("json-inspector").textContent = JSON.stringify(draft, null, 2);
+      render();
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.preset;
+        if (kind === "experienced") {
+          document.getElementById("verb-select").value = "http://adlnet.gov/expapi/verbs/experienced|experienced";
+          document.getElementById("activity-id").value = "https://example.com/courses/component-showcase/lessons/tabs";
+          document.getElementById("score-input").value = "";
+        } else if (kind === "answered") {
+          document.getElementById("verb-select").value = "http://adlnet.gov/expapi/verbs/answered|answered";
+          document.getElementById("activity-id").value = "https://example.com/courses/component-showcase/lessons/knowledge-checks";
+          document.getElementById("score-input").value = "1.0";
+        } else {
+          document.getElementById("verb-select").value = "http://adlnet.gov/expapi/verbs/completed|completed";
+          document.getElementById("activity-id").value = "https://example.com/courses/component-showcase";
+          document.getElementById("score-input").value = "0.95";
+        }
+        updateCurlPreview();
+      });
+    });
+
+    ["actor-name", "actor-mbox", "verb-select", "activity-id", "score-input"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateCurlPreview);
+    });
+    ["filter-verb", "filter-agent", "show-voided"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => { cursorOffset = 0; render(); });
+      document.getElementById(id).addEventListener("change", () => { cursorOffset = 0; render(); });
+    });
+    document.getElementById("first-page").addEventListener("click", () => { cursorOffset = 0; render(); });
+    document.getElementById("next-page").addEventListener("click", () => { cursorOffset += PAGE_SIZE; render(); });
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      cursorOffset = 0;
+      load();
+      showToast(true, "Sandbox reset to seed xAPI statements.");
+      render();
+    });
+
+    load();
+    render();
+  </script>
+</body>
+</html>
